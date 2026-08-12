@@ -1,3 +1,4 @@
+import re
 import scrapy
 
 from typing import Generator
@@ -11,10 +12,10 @@ class PepSpider(scrapy.Spider):
     def parse(self, response, **kwargs) -> Generator[
         scrapy.Request, None, None
     ]:
-        for pep_link in response.css('a[href^="/pep-"]'):
+        for pep_link in response.css('a[href^="pep-"][title^="PEP "]'):
             href = pep_link.css('::attr(href)').get()
-            number = int(href.split('/')[2])
-            name = pep_link.css('::text').get()
+            number = int(re.search(r'pep-(\d+)/', href).group(1))
+            name = pep_link.css('::attr(title)').get()
             yield response.follow(
                 href,
                 callback=self.parse_pep,
@@ -30,6 +31,6 @@ class PepSpider(scrapy.Spider):
         data = {
             'number': response.meta['number'],
             'name': response.meta['name'],
-            'status': response.css('abbr.title::text').get(),
+            'status': response.css('dt:contains("Status") + dd abbr::text').get(),
         }
         yield PepParseItem(**data)
