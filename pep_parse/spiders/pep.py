@@ -1,3 +1,5 @@
+"""Паук для парсинга страницы PEP на сайте peps.python.org."""
+
 import re
 import scrapy
 
@@ -6,10 +8,13 @@ from pep_parse.items import PepParseItem
 
 
 class PepSpider(scrapy.Spider):
+    """Собирает информацию о документах PEP: номер, название и статус."""
+
     name = 'pep'
     start_urls = ['https://peps.python.org/']
 
     def parse(self, response, **kwargs) -> Iterator[scrapy.Request]:
+        """Находит ссылки на страницы PEP и запускает их парсинг."""
         for pep_link in response.css('a[href^="pep-"][title^="PEP "]'):
             href: str = pep_link.css('::attr(href)').get()
             match = re.search(r'pep-(\d+)/', href)
@@ -32,9 +37,12 @@ class PepSpider(scrapy.Spider):
     def parse_pep(self, response, **kwargs) -> Iterator[
         PepParseItem
     ]:
+        """Извлекает статус PEP и формирует элемент PepParseItem."""
         data = {
             'number': response.meta['number'],
             'name': response.meta['name'],
-            'status': response.css('dt:contains("Status") + dd abbr::text').get(),
+            'status': response.css(
+                'dt:contains("Status") + dd abbr::text'
+            ).get(),
         }
         yield PepParseItem(**data)

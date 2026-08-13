@@ -1,3 +1,5 @@
+"""Настройки проекта парсера PEP."""
+
 from pathlib import Path
 
 

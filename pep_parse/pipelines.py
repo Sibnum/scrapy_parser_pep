@@ -1,3 +1,5 @@
+"""Пайплайн для обработки собранных элементов и формирования сводки."""
+
 from datetime import datetime
 from itemadapter import ItemAdapter
 from typing import Any
@@ -9,6 +11,8 @@ from pep_parse import settings
 
 
 class PepParsePipeline:
+    """Подсчитывает количество PEP по статусам и сохраняет сводку в CSV."""
+
     def open_spider(self, spider: Spider) -> None:
         """Инициализирует счётчик статусов при старте паука."""
         self.status_summary: dict[Any, int] = {}

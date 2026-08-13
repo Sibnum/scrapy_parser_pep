@@ -1,7 +1,7 @@
-# Define here the models for your spider middleware
-#
-# See documentation in:
-# https://docs.scrapy.org/en/latest/topics/spider-middleware.html
+"""Стандартные мидлвары проекта (спайдер и загрузчик).
+
+Сгенерированы по умолчанию фреймворком Scrapy и не изменены.
+"""
 
 from scrapy import signals
 
