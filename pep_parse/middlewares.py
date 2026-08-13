@@ -3,10 +3,9 @@
 Сгенерированы по умолчанию фреймворком Scrapy и не изменены.
 """
 
-from scrapy import signals
-
 # useful for handling different item types with a single interface
-from itemadapter import is_item, ItemAdapter
+from itemadapter import ItemAdapter, is_item
+from scrapy import signals
 
 
 class PepParseSpiderMiddleware:

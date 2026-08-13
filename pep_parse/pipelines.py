@@ -1,13 +1,14 @@
 """Пайплайн для обработки собранных элементов и формирования сводки."""
 
 from datetime import datetime
-from itemadapter import ItemAdapter
-from typing import Any
-from scrapy import Spider
 from pathlib import Path
+from typing import Any
 
-from pep_parse.items import PepParseItem
+from itemadapter import ItemAdapter
+from scrapy import Spider
+
 from pep_parse import settings
+from pep_parse.items import PepParseItem
 
 
 class PepParsePipeline:

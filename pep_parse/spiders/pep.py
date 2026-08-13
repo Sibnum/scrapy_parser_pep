@@ -1,9 +1,10 @@
 """Паук для парсинга страницы PEP на сайте peps.python.org."""
 
 import re
+from collections.abc import Iterator
+
 import scrapy
 
-from collections.abc import Iterator
 from pep_parse.items import PepParseItem
 
 
