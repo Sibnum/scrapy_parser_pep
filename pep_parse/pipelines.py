@@ -1,13 +1,32 @@
-# Define your item pipelines here
-#
-# Don't forget to add your pipeline to the ITEM_PIPELINES setting
-# See: https://docs.scrapy.org/en/latest/topics/item-pipeline.html
-
-
-# useful for handling different item types with a single interface
+from datetime import datetime
 from itemadapter import ItemAdapter
+from typing import Any
+
+from pep_parse.items import PepParseItem
 
 
 class PepParsePipeline:
-    def process_item(self, item, spider):
+    def open_spider(self, spider) -> None:
+        """Инициализирует счётчик статусов при старте паука."""
+        self.status_summary: dict[Any, int] = {}
+
+    def process_item(self, item: PepParseItem, spider) -> PepParseItem:
+        """Считает количество документов по каждому статусу."""
+        adapter = ItemAdapter(item)
+        status = adapter.get('status')
+        self.status_summary[status] = self.status_summary.get(status, 0) + 1
         return item
+
+    def close_spider(self, spider) -> None:
+        """Формирует сводный CSV-файл после парсинга."""
+        filename = (
+            'results/status_summary_'
+            f'{datetime.now().strftime("%Y-%m-%d_%H-%M-%S")}.csv'
+        )
+        total = sum(self.status_summary.values())
+
+        with open(filename, mode='w', encoding='utf-8') as f:
+            f.write('Статус,Количество\n')
+            for status, count in self.status_summary.items():
+                f.write(f'{status},{count}\n')
+            f.write(f'Total,{total}\n')
