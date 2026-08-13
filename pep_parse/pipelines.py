@@ -3,6 +3,7 @@ from itemadapter import ItemAdapter
 from typing import Any
 
 from pep_parse.items import PepParseItem
+from pep_parse import settings
 
 
 class PepParsePipeline:
@@ -19,10 +20,14 @@ class PepParsePipeline:
 
     def close_spider(self, spider) -> None:
         """Формирует сводный CSV-файл после парсинга."""
-        filename = (
-            'results/status_summary_'
-            f'{datetime.now().strftime("%Y-%m-%d_%H-%M-%S")}.csv'
+        results_dir = settings.RESULTS_DIR
+        results_dir.mkdir(exist_ok=True)
+        filename = results_dir / (
+            f'status_summary_{datetime.now().strftime(
+                "%Y-%m-%d_%H-%M-%S"
+            )}.csv'
         )
+
         total = sum(self.status_summary.values())
 
         with open(filename, mode='w', encoding='utf-8') as f:
