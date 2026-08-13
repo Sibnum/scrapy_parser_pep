@@ -1,26 +1,28 @@
 from datetime import datetime
 from itemadapter import ItemAdapter
 from typing import Any
+from scrapy import Spider
+from pathlib import Path
 
 from pep_parse.items import PepParseItem
 from pep_parse import settings
 
 
 class PepParsePipeline:
-    def open_spider(self, spider) -> None:
+    def open_spider(self, spider: Spider) -> None:
         """Инициализирует счётчик статусов при старте паука."""
         self.status_summary: dict[Any, int] = {}
 
-    def process_item(self, item: PepParseItem, spider) -> PepParseItem:
+    def process_item(self, item: PepParseItem, spider: Spider) -> PepParseItem:
         """Считает количество документов по каждому статусу."""
-        adapter = ItemAdapter(item)
+        adapter: ItemAdapter = ItemAdapter(item)
         status = adapter.get('status')
         self.status_summary[status] = self.status_summary.get(status, 0) + 1
         return item
 
-    def close_spider(self, spider) -> None:
+    def close_spider(self, spider: Spider) -> None:
         """Формирует сводный CSV-файл после парсинга."""
-        results_dir = settings.RESULTS_DIR
+        results_dir: Path = settings.RESULTS_DIR
         results_dir.mkdir(exist_ok=True)
         filename = results_dir / (
             f'status_summary_{datetime.now().strftime(
@@ -28,7 +30,7 @@ class PepParsePipeline:
             )}.csv'
         )
 
-        total = sum(self.status_summary.values())
+        total: int = sum(self.status_summary.values())
 
         with open(filename, mode='w', encoding='utf-8') as f:
             f.write('Статус,Количество\n')
