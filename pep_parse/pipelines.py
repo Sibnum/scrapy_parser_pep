@@ -29,11 +29,8 @@ class PepParsePipeline:
         """Формирует сводный CSV-файл после парсинга."""
         results_dir: Path = settings.RESULTS_DIR
         results_dir.mkdir(exist_ok=True)
-        filename = results_dir / (
-            f'status_summary_{datetime.now().strftime(
-                "%Y-%m-%d_%H-%M-%S"
-            )}.csv'
-        )
+        timestamp = datetime.now().strftime('%Y-%m-%d_%H-%M-%S')
+        filename = results_dir / f'status_summary_{timestamp}.csv'
 
         total: int = sum(self.status_summary.values())
 
