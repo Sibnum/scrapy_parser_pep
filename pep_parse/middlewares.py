@@ -85,7 +85,7 @@ class PepParseDownloaderMiddleware:
         # Must either;
         # - return a Response object
         # - return a Request object
-        # - or raise IgnoreRequest
+        # - or raise IgnoreRequest (Scrapy is ignoring the response.)
         return response
 
     def process_exception(self, request, exception, spider):
