@@ -12,7 +12,7 @@ class PepSpider(scrapy.Spider):
     """Собирает информацию о документах PEP: номер, название и статус."""
 
     name = 'pep'
-    start_urls = ['https://peps.python.org/']
+    start_urls = ['https://peps.python.org/']  # test_pep_spider_attrs -> list
 
     def parse(self, response, **kwargs) -> Iterator[scrapy.Request]:
         """Находит ссылки на страницы PEP и запускает их парсинг."""
@@ -39,11 +39,11 @@ class PepSpider(scrapy.Spider):
         PepParseItem
     ]:
         """Извлекает статус PEP и формирует элемент PepParseItem."""
-        data = {
+        pep_info = {
             'number': response.meta['number'],
             'name': response.meta['name'],
             'status': response.css(
                 'dt:contains("Status") + dd abbr::text'
             ).get(),
         }
-        yield PepParseItem(**data)
+        yield PepParseItem(**pep_info)
