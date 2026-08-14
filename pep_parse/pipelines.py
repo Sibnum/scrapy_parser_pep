@@ -34,8 +34,8 @@ class PepParsePipeline:
 
         total: int = sum(self.status_summary.values())
 
-        with open(filename, mode='w', encoding='utf-8') as f:
-            f.write('Статус,Количество\n')
+        with open(filename, mode='w', encoding='utf-8') as file:
+            file.write('Статус,Количество\n')
             for status, count in self.status_summary.items():
-                f.write(f'{status},{count}\n')
-            f.write(f'Total,{total}\n')
+                file.write(f'{status},{count}\n')
+            file.write(f'Total,{total}\n')
