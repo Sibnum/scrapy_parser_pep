@@ -11,6 +11,7 @@ class PepParseItem(scrapy.Item):
         name: Полное название документа.
         status: Текущий статус документа.
     """
+
     number = scrapy.Field()
     name = scrapy.Field()
     status = scrapy.Field()
