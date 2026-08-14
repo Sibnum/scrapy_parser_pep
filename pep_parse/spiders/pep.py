@@ -40,8 +40,8 @@ class PepSpider(scrapy.Spider):
     ]:
         """Извлекает статус PEP и формирует элемент PepParseItem."""
         pep_info = {
-            'number': response.meta['number'],
-            'name': response.meta['name'],
+            'number': response.meta.get['number'],
+            'name': response.meta.get['name'],
             'status': response.css(
                 'dt:contains("Status") + dd abbr::text'
             ).get(),
